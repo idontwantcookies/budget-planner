@@ -1,13 +1,13 @@
-defmodule Budget.Repo.Migrations.CreateTableTransactions do
+defmodule Budget.Repo.Migrations.CreateTableTransfers do
   use Ecto.Migration
 
   def change do
-    create table(:transactions) do
-      add :generated_at, :date
+    create table(:transfers, primary_key: false) do
+      add :id, :binary_id, primary_key: true
       add :due_by, :date
       add :completed_at, :date
-      add :amount, :decimal
       add :description, :string
+
       timestamps()
     end
   end

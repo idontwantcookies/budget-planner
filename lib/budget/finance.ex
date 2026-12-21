@@ -1,10 +1,16 @@
 defmodule Budget.Finance do
   alias Budget.Repo
-  alias Budget.Finance.Transaction
+  alias Budget.Finance.Transfer
 
-  def create_transaction(attrs) do
+  def receive_income(attrs) do
     attrs
-    |> Transaction.changeset()
+    |> Map.put(:from, nil)
+    |> create_transfer()
+  end
+
+  defp create_transfer(attrs) do
+    attrs
+    |> Transfer.changeset()
     |> Repo.insert()
   end
 end

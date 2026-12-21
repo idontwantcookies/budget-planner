@@ -1,12 +1,12 @@
 defmodule Budget.FinanceTest do
   use Budget.DataCase
   alias Budget.Finance
-  alias Budget.Finance.Transaction
+  alias Budget.Finance.Transfer
 
-  describe "create/1" do
-    test "inserts a new transaction" do
-      attrs = params_for(:transaction)
-      assert {:ok, %Finance.Transaction{}} = Finance.create_transaction(attrs)
+  describe "receive_income/1" do
+    test "inserts a new transfer with :to_id field set to nil" do
+      attrs = params_with_assocs(:receive_income)
+      assert {:ok, %Transfer{from_id: nil}} = Finance.receive_income(attrs)
     end
   end
 end
